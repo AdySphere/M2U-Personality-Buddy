@@ -12,7 +12,7 @@ export interface CompanySettings {
 }
 
 export const DEFAULT_COMPANY: CompanySettings = {
-  legalName: "Adisphere Co",
+  legalName: "AdySphere Co",
   supportEmail: "",
   registeredAddress: "",
   registrationNumber: "",

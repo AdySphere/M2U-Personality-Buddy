@@ -221,7 +221,7 @@ export async function setMessageStatusAction(formData: FormData) {
 export async function saveCompanySettingsAction(formData: FormData) {
   const admin = await requireAdmin("admin");
   const value: CompanySettings = {
-    legalName: "Adisphere Co",
+    legalName: "AdySphere Co",
     supportEmail: z.union([z.literal(""), z.email()]).catch("").parse(str(formData, "supportEmail", 254)),
     registeredAddress: str(formData, "registeredAddress", 300),
     registrationNumber: str(formData, "registrationNumber", 100),

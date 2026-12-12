@@ -23,7 +23,7 @@ export default async function AdminSettingsPage({ searchParams }: PageProps<"/ad
           <h2 className="text-lg font-bold">Company details</h2>
           <p className="mb-4 text-sm text-slate-text">Shown discreetly in the footer. Only add details that have been verified. Empty fields are hidden.</p>
           <form action={saveCompanySettingsAction} className="grid gap-4 md:grid-cols-2">
-            <div><Label htmlFor="legalName">Legal name</Label><Input id="legalName" value={c.legalName} disabled readOnly /><Hint>Fixed as “Adisphere Co”.</Hint></div>
+            <div><Label htmlFor="legalName">Legal name</Label><Input id="legalName" value={c.legalName} disabled readOnly /><Hint>Fixed as “AdySphere Co”.</Hint></div>
             <div><Label htmlFor="supportEmail">Support email</Label><Input id="supportEmail" name="supportEmail" type="email" defaultValue={c.supportEmail} /></div>
             <div className="md:col-span-2"><Label htmlFor="registeredAddress">Registered address (verified only)</Label><Input id="registeredAddress" name="registeredAddress" defaultValue={c.registeredAddress} /></div>
             <div><Label htmlFor="registrationNumber">Registration number (verified only)</Label><Input id="registrationNumber" name="registrationNumber" defaultValue={c.registrationNumber} /></div>

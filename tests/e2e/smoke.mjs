@@ -63,7 +63,7 @@ for (const path of ["/", "/story", "/explore", "/membership", "/perspectives", "
 }
 await step("footer names the operator exactly", async () => {
   await p.goto(BASE);
-  expect((await p.textContent("footer")).includes("M2U Personality Buddy is operated by Adisphere Co"), "operator line missing");
+  expect((await p.textContent("footer")).includes("M2U Personality Buddy is operated by AdySphere Co"), "operator line missing");
 });
 await step("unknown page shows the 404 page", async () => {
   const res = await p.goto(`${BASE}/this-does-not-exist`);

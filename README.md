@@ -2,7 +2,7 @@
 
 M2U stands for “mine to yours”. A personal growth portal for ambitious young adults (18+): five growth worlds, the SORA AI companion, a private journal, goals, confidence check-ins, an Interview Lab, communication practice, cultural scenarios, memberships and an admin panel.
 
-Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Supabase, the Anthropic SDK, PostHog and Sentry. M2U Personality Buddy is operated by Adisphere Co.
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Supabase, the Anthropic SDK, PostHog and Sentry. M2U Personality Buddy is operated by AdySphere Co.
 
 > **Status:** working product foundation. Legal pages are drafts that need professional review. Membership prices are hypotheses. Payments, AI, analytics and error monitoring are off until you add credentials.
 

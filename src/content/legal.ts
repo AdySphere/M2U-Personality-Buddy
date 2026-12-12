@@ -16,7 +16,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
     title: "Privacy Policy",
     summary: "How M2U Personality Buddy collects, uses and protects your personal information.",
     sections: [
-      { heading: "Who we are", body: ["M2U Personality Buddy is operated by Adisphere Co (“we”, “us”). [Registered address and contact details to be confirmed.]"] },
+      { heading: "Who we are", body: ["M2U Personality Buddy is operated by AdySphere Co (“we”, “us”). [Registered address and contact details to be confirmed.]"] },
       { heading: "Who M2U Personality Buddy is for", body: ["M2U Personality Buddy is currently available only to people aged 18 and over. We do not knowingly collect personal information from anyone under 18. If you believe someone under 18 has created an account, please contact us so we can delete it."] },
       { heading: "Information we collect", body: [
         "Account information: your email address, the name you'd like us to use, and your confirmation that you are 18 or over.",
@@ -47,7 +47,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
     title: "Terms of Use",
     summary: "The terms that apply when you use M2U Personality Buddy.",
     sections: [
-      { heading: "About these terms", body: ["These terms apply to your use of M2U Personality Buddy, operated by Adisphere Co. By creating an account you agree to them."] },
+      { heading: "About these terms", body: ["These terms apply to your use of M2U Personality Buddy, operated by AdySphere Co. By creating an account you agree to them."] },
       { heading: "Eligibility", body: ["You must be 18 or over to create an account."] },
       { heading: "What M2U Personality Buddy is, and isn't", body: [
         "M2U Personality Buddy is a personal development and practical preparation platform.",
