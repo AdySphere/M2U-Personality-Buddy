@@ -121,6 +121,32 @@ await step("write a journal entry", async () => {
   await page.waitForURL(/\/journal\/[^/]+\?saved=1/, { timeout: 15000 });
   journalUrl = page.url().split("?")[0];
 });
+let snapshotUrl = "";
+await step("take a Discover yourself snapshot", async () => {
+  await page.goto(`${BASE}/discover/take`);
+  for (let pg = 0; pg < 5; pg++) {
+    const sets = page.locator("fieldset");
+    const n = await sets.count();
+    for (let i = 0; i < n; i++) await sets.nth(i).locator('input[type="radio"]').nth((i + pg) % 5).check({ force: true });
+    await page.click(pg < 4 ? 'button:has-text("Next")' : 'button:has-text("See my snapshot")');
+  }
+  await page.waitForURL(/\/discover\/[0-9a-f-]{36}$/, { timeout: 15000 });
+  snapshotUrl = page.url();
+  const main = await page.textContent("main");
+  expect(main.includes("not a diagnosis"), "missing instrument note");
+  expect(!/introvert|extrovert|neuroticism|\bMBTI\b/i.test(main), "label language on results page");
+  expect(main.includes("ipip.ori.org"), "missing source line");
+});
+await step("rewrite a trait in my own words", async () => {
+  await page.getByRole("button", { name: /That's not quite me/ }).first().click();
+  await page.locator('textarea[name="description"]').fill("I enjoy people but need quiet mornings.");
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  await page.getByText("I enjoy people but need quiet mornings.").first().waitFor({ timeout: 10000 });
+});
+await step("add a suggested exercise to goals", async () => {
+  await page.getByRole("button", { name: "Add to my goals" }).first().click();
+  await page.getByText("Added to your goals").first().waitFor({ timeout: 10000 });
+});
 await step("create a goal with steps", async () => {
   await page.goto(`${BASE}/goals/new`);
   await page.fill("#title", "Introduce myself confidently");
@@ -200,6 +226,10 @@ await step("cannot open the first member's journal entry", async () => {
   const res = await other.goto(journalUrl);
   expect(res.status() === 404, `status ${res.status()}`);
   expect(!(await other.content()).includes("Today I spoke up"), "journal body leaked");
+});
+await step("cannot open the first member's snapshot", async () => {
+  const res = await other.goto(snapshotUrl);
+  expect(res.status() === 404, `status ${res.status()}`);
 });
 await step("admin area is hidden from members", async () => {
   const res = await other.goto(`${BASE}/admin`);

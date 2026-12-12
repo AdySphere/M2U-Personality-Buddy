@@ -4,13 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  BookOpen, Briefcase, Compass, Gauge, Home, LayoutGrid, Menu, MessageCircle, Mic, Settings, Shield, Target, X,
+  BookOpen, Briefcase, Compass, FingerprintPattern, Gauge, Home, LayoutGrid, Menu, MessageCircle, Mic, Settings, Shield, Target, X,
 } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
   { href: "/worlds", label: "Growth worlds", icon: LayoutGrid },
+  { href: "/discover", label: "Discover yourself", icon: FingerprintPattern },
   { href: "/journal", label: "Journal", icon: BookOpen },
   { href: "/goals", label: "Goals", icon: Target },
   { href: "/sora", label: "SORA", icon: MessageCircle },

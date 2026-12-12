@@ -8,7 +8,8 @@ import type { ChatTurn } from "@/lib/ai/provider";
 import { requireViewer } from "@/lib/auth/viewer";
 import { getDb } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
-import { buildSoraSystemPrompt, needsSafetyResponse, SAFETY_RESPONSE, SORA_CONTEXTS } from "@/lib/sora/prompt";
+import { lintCopy, type TraitResult } from "@/lib/personality";
+import { buildSoraSystemPrompt, needsSafetyResponse, personalitySummary, SAFETY_RESPONSE, SORA_CONTEXTS } from "@/lib/sora/prompt";
 import { getUsage, incrementUsage } from "@/lib/usage";
 
 const input = z.object({
@@ -62,14 +63,31 @@ export async function sendSoraMessage(raw: z.input<typeof input>): Promise<SendR
   if (needsSafetyResponse(text)) {
     reply = SAFETY_RESPONSE;
   } else {
-    const result = await provider.generate({
-      purpose: "sora",
-      system: buildSoraSystemPrompt({ name: viewer.profile.display_name, focusAreas: viewer.profile.focus_areas, context }),
-      messages: [...history.slice(-19), { role: "user", content: text }],
+    // Personality data reaches SORA only when the user opted in (spec §6.1, T8).
+    let personality: string | null = null;
+    if (viewer.preferences.sora_use_personality) {
+      const latest = await db.first("personality_snapshots", { eq: { user_id: viewer.id }, order: { column: "created_at", ascending: false } });
+      if (latest) personality = personalitySummary(latest.traits as TraitResult[]);
+    }
+    const request = {
+      purpose: "sora" as const,
+      system: buildSoraSystemPrompt({ name: viewer.profile.display_name, focusAreas: viewer.profile.focus_areas, context, personality }),
+      messages: [...history.slice(-19), { role: "user" as const, content: text }],
       maxTokens: 1500,
-    });
+    };
+    let result = await provider.generate(request);
     if (!result.ok) return { ok: false, error: AI_FAILURE_MESSAGES[result.reason] };
-    reply = result.text;
+    // Language lint (§7.3): one regeneration, then a safe fallback.
+    if (lintCopy(result.text).length) {
+      result = await provider.generate({
+        ...request,
+        system: `${request.system}\n\nYour previous draft used a personality type label or wording these rules don't allow. Rewrite without it.`,
+      });
+      if (!result.ok || lintCopy(result.text).length) {
+        result = { ok: true, text: "I'd rather not put a label on you. Tendencies can shift with time and situation. Could you tell me a bit more about what you'd like to work on, so we can find a practical next step together?" };
+      }
+    }
+    reply = result.ok ? result.text : "";
   }
 
   await incrementUsage(db, viewer.id, "sora_messages");

@@ -33,7 +33,7 @@ interface DemoData {
 
 const TIMESTAMPED_UPDATE = new Set<TableName>([
   "profiles", "user_preferences", "membership_plans", "memberships", "growth_worlds", "activities",
-  "journal_entries", "goals", "sora_conversations", "perspectives", "platform_settings", "usage_counters",
+  "journal_entries", "goals", "sora_conversations", "perspectives", "platform_settings", "usage_counters", "personality_insights",
 ]);
 const HAS_CREATED_AT = new Set<TableName>(
   (Object.keys(primaryKeys) as TableName[]).filter(
@@ -43,7 +43,7 @@ const HAS_CREATED_AT = new Set<TableName>(
 
 const DEFAULTS: Partial<{ [K in TableName]: Partial<Tables[K]> }> = {
   profiles: { display_name: null, age_confirmed_at: null, focus_areas: [], opportunities: [], confidence_areas: [], onboarding_completed_at: null, last_active_at: null },
-  user_preferences: { analytics_consent: false, product_emails: false, sora_save_history: true },
+  user_preferences: { analytics_consent: false, product_emails: false, sora_save_history: true, sora_use_personality: false },
   memberships: { status: "active", billing_interval: "none", current_period_end: null, cancel_at_period_end: false, provider: "none", provider_customer_id: null, provider_subscription_id: null },
   journal_entries: { kind: "reflection", world_id: null, tags: [] },
   goals: { why: "", world_id: null, target_date: null, status: "active", reflection: "", completed_at: null },
@@ -58,6 +58,9 @@ const DEFAULTS: Partial<{ [K in TableName]: Partial<Tables[K]> }> = {
   audit_logs: { target_id: null, metadata: {} },
   subscription_events: { user_id: null, membership_id: null, payload: {} },
   usage_counters: { sora_messages: 0, ai_feedback: 0 },
+  personality_snapshots: { is_validated: true, context: "general", feedback_rating: null },
+  personality_insights: { user_text: null, user_edited: false, hidden: false, source_dimensions: [], exercise_ids: [] },
+  identity_reflections: { snapshot_id: null, personal_values: [], interests: [], strengths: [], current_transition: null, free_text: null },
 };
 
 function emptyData(): DemoData {

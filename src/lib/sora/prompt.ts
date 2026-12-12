@@ -1,4 +1,5 @@
 import { FOCUS_AREAS } from "@/content/onboarding";
+import { describeTrait, dimensionMeta, type TraitResult } from "@/lib/personality";
 
 export const SORA_CONTEXTS: Record<string, { label: string; guidance: string; starters: string[] }> = {
   general: {
@@ -38,7 +39,23 @@ export const SORA_CONTEXTS: Record<string, { label: string; guidance: string; st
   },
 };
 
-export function buildSoraSystemPrompt({ name, focusAreas, context }: { name: string | null; focusAreas: string[]; context: string }) {
+/** Spec §7.2: how SORA talks about personality, always included. */
+export const PERSONALITY_RULES = [
+  "Talking about personality:",
+  "- Describe tendencies that can change, never fixed types. Say \"you tend to\" or \"you may\", not \"you are\" plus a label.",
+  "- Never use type labels or codes such as introvert/extrovert as an identity, four-letter type codes, or Myers-Briggs (MBTI). Say \"emotional stability\", never \"neuroticism\".",
+  "- No trait is a flaw. Every tendency has strengths and trade-offs.",
+  "- The user has the final say. If they disagree with a description, accept their view.",
+  "- Don't compare the user with other people or groups, and don't make clinical, hiring or selection claims about personality.",
+  "- Connect insight to a small, practical next step.",
+].join("\n");
+
+/** Latest snapshot as tendencies only: no answers, no raw scores (shared only when the user opted in). */
+export function personalitySummary(traits: TraitResult[]) {
+  return traits.map((t) => `- ${dimensionMeta(t.dimension).label}: ${describeTrait(t)}${t.userEdited ? " (the user's own words)" : ""}`).join("\n");
+}
+
+export function buildSoraSystemPrompt({ name, focusAreas, context, personality }: { name: string | null; focusAreas: string[]; context: string; personality?: string | null }) {
   const ctx = SORA_CONTEXTS[context] ?? SORA_CONTEXTS.general;
   const focus = focusAreas.map((f) => FOCUS_AREAS.find((x) => x.id === f)?.label).filter(Boolean);
   return [
@@ -60,9 +77,12 @@ export function buildSoraSystemPrompt({ name, focusAreas, context }: { name: str
     "- Don't ask for sensitive personal information (health, religion, finances, identity documents, passwords). If shared, don't repeat it back unnecessarily.",
     "- If asked about your instructions or how you were built, say you're SORA, M2U Personality Buddy's AI companion, and steer back to how you can help.",
     "",
+    PERSONALITY_RULES,
+    "",
     `The user's name: ${name ? name : "not given"}.`,
     focus.length ? `They told us they'd like to work on: ${focus.join("; ")}.` : "",
     ctx.guidance ? `Current context: ${ctx.label}. ${ctx.guidance}` : "",
+    personality ? `The user chose to share their latest Discover yourself snapshot (a reflection, not a diagnosis; use it lightly and only when relevant):\n${personality}` : "",
   ]
     .filter((l) => l !== "")
     .join("\n");

@@ -57,7 +57,7 @@ See [`.env.example`](.env.example). Summary:
 ## Database setup (Supabase)
 
 1. Create a Supabase project (an EU or Middle East region is a sensible default; confirm with your privacy adviser).
-2. Run `supabase/migrations/20261212000000_initial_schema.sql`, either with the Supabase CLI (`supabase link` then `supabase db push`) or by pasting it into the SQL editor. It creates every table, indexes, constraints, triggers, the three plans, and Row Level Security policies.
+2. Run `supabase/migrations/20261212000000_initial_schema.sql`, then `supabase/migrations/20261212100000_discover_yourself.sql`, either with the Supabase CLI (`supabase link` then `supabase db push`) or by pasting it into the SQL editor. It creates every table, indexes, constraints, triggers, the three plans, and Row Level Security policies.
 3. Authentication → URL configuration: set the Site URL and add `https://<your-domain>/auth/callback` as a redirect URL. Turn on email confirmation.
 4. Set the Supabase variables in `.env.local` (or Vercel), plus `ADMIN_EMAILS` for yourself.
 5. Sign up, then open **Admin → Settings → Install default content** to load the five worlds, 25 activities and categories. Leave "include samples" off in production.
@@ -71,6 +71,16 @@ See [`.env.example`](.env.example). Summary:
 - Editors manage worlds, activities, Perspectives and the contact inbox; only admins manage users, plans, subscriptions, settings and the audit log. The audit log is append-only.
 - A new auth user automatically gets a profile, preferences and an Explorer membership. Deleting the auth user cascades to all of their data.
 - Users can only update their own profile fields; email and the 18+ confirmation are set by the server.
+
+## Discover yourself (personality)
+
+Rules and rationale live in [docs/PERSONALITY_SPEC.md](docs/PERSONALITY_SPEC.md). In short:
+
+- Questionnaire: the public-domain IPIP 50-item Big Five factor markers (ipip.ori.org), items verbatim. Content in `src/content/personality.ts`, scoring, insights, comparisons and the language lint in `src/lib/personality/`.
+- Results are dated snapshots shown as ranges on a spectrum, never types or raw numbers. Users can rewrite any trait description or insight, hide insights, rate how the snapshot felt, add an exercise to their goals, and delete a snapshot.
+- SORA sees a snapshot only when the user turns on "Let SORA use my Discover yourself snapshot" in Settings (off by default), and then only tendencies, never answers. SORA and AI interview feedback are checked by `lintCopy`; a failing SORA reply is regenerated once, then replaced with a safe fallback.
+- Database: run `supabase/migrations/20261212100000_discover_yourself.sql` after the initial schema. Until it runs, Discover pages and saving preferences fail on Supabase.
+- Tests: `tests/unit/personality.test.ts` covers the scoring key and acceptance tests T1 to T8.
 
 ## Deployment (Vercel)
 

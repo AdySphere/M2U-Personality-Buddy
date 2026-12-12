@@ -17,6 +17,12 @@ export interface PlatformStats {
   scenarioSessions: number;
   soraMessagesThisMonth: number;
   newContactMessages: number;
+  /** Discover yourself aggregates (absent until the Discover migration has run). */
+  personalitySnapshots?: number;
+  feltUnderstoodRatings?: number;
+  feltUnderstoodAverage?: number | null;
+  feltLimitingCount?: number;
+  insightsEditedByUsers?: number;
   planCounts: Record<string, number>;
 }
 
@@ -58,6 +64,19 @@ export async function getPlatformStats(): Promise<PlatformStats> {
     scenarioSessions: await db.count("scenario_sessions"),
     soraMessagesThisMonth: usage.reduce((s, u) => s + u.sora_messages, 0),
     newContactMessages: await db.count("contact_messages", { eq: { status: "new" } }),
+    ...(await discoverStats(db)),
     planCounts,
+  };
+}
+
+async function discoverStats(db: Awaited<ReturnType<typeof getDb>>) {
+  const snapshots = await db.list("personality_snapshots");
+  const rated = snapshots.map((s) => s.feedback_rating).filter((r): r is number => typeof r === "number");
+  return {
+    personalitySnapshots: snapshots.length,
+    feltUnderstoodRatings: rated.length,
+    feltUnderstoodAverage: rated.length ? Math.round((rated.reduce((a, b) => a + b, 0) / rated.length) * 100) / 100 : null,
+    feltLimitingCount: rated.filter((r) => r <= 2).length,
+    insightsEditedByUsers: await db.count("personality_insights", { eq: { user_edited: true } }),
   };
 }

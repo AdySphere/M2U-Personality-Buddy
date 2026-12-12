@@ -30,6 +30,7 @@ export async function savePreferencesAction(_: FormState, formData: FormData): P
   await db.update("user_preferences", { user_id: viewer.id }, {
     sora_save_history: formData.get("sora_save_history") === "on",
     product_emails: formData.get("product_emails") === "on",
+    sora_use_personality: formData.get("sora_use_personality") === "on",
   });
   revalidatePath("/", "layout");
   return ok("Preferences saved.");
@@ -106,6 +107,7 @@ export async function sandboxCompleteAction(formData: FormData) {
 const USER_TABLES: TableName[] = [
   "sora_messages", "sora_conversations", "goal_steps", "goals", "journal_entries", "activity_completions", "confidence_checkins",
   "interview_sessions", "communication_practice_sessions", "scenario_sessions", "usage_counters",
+  "personality_insights", "identity_reflections", "personality_snapshots",
 ];
 
 export async function deleteSoraHistoryAction() {

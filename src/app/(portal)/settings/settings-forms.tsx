@@ -26,7 +26,7 @@ export function ProfileForm({ displayName, email }: { displayName: string; email
   );
 }
 
-export function PreferencesForm({ soraSave, emails }: { soraSave: boolean; emails: boolean }) {
+export function PreferencesForm({ soraSave, emails, soraPersonality }: { soraSave: boolean; emails: boolean; soraPersonality: boolean }) {
   const [state, action] = useActionState(savePreferencesAction, idle);
   return (
     <form action={action} className="space-y-4">
@@ -34,6 +34,10 @@ export function PreferencesForm({ soraSave, emails }: { soraSave: boolean; email
       <label className="flex items-start gap-3">
         <input type="checkbox" name="sora_save_history" defaultChecked={soraSave} className="mt-1 h-4 w-4 accent-teal-700" />
         <span><span className="font-semibold text-navy-900">Save SORA conversations</span><span className="block text-sm text-slate-text">When off, new conversations aren't stored and disappear when you leave the page.</span></span>
+      </label>
+      <label className="flex items-start gap-3">
+        <input type="checkbox" name="sora_use_personality" defaultChecked={soraPersonality} className="mt-1 h-4 w-4 accent-teal-700" />
+        <span><span className="font-semibold text-navy-900">Let SORA use my Discover yourself snapshot</span><span className="block text-sm text-slate-text">SORA sees only your latest tendencies and any descriptions you rewrote, never your answers. Off by default.</span></span>
       </label>
       <label className="flex items-start gap-3">
         <input type="checkbox" name="product_emails" defaultChecked={emails} className="mt-1 h-4 w-4 accent-teal-700" />

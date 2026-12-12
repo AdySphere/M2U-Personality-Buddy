@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { InterviewQuestion } from "@/content/interview";
 import { getAIProvider } from "@/lib/ai";
 import type { InterviewFeedback } from "@/lib/db/types";
+import { lintCopy } from "@/lib/personality";
 import { checklistFeedback } from "./feedback";
 
 const shape = z.object({
@@ -32,6 +33,8 @@ export async function generateFeedback(question: InterviewQuestion, answer: stri
   try {
     const json = res.text.slice(res.text.indexOf("{"), res.text.lastIndexOf("}") + 1);
     const parsed = shape.parse(JSON.parse(json));
+    // Language lint (§7.3): never show type labels; fall back to the checklist instead.
+    if ([...parsed.strengths, ...parsed.suggestions].some((t) => lintCopy(t).length)) return base;
     return { ...base, source: "ai", strengths: parsed.strengths, suggestions: parsed.suggestions };
   } catch {
     return base;

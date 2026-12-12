@@ -41,7 +41,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
           <OnboardingFlow mode="settings" initial={{ focus: p.focus_areas, opps: p.opportunities, conf: p.confidence_areas }} />
         </CardBody>
       </Card>
-      <Card><CardBody><h2 className="mb-4 text-lg font-bold">Preferences</h2><PreferencesForm soraSave={viewer.preferences.sora_save_history} emails={viewer.preferences.product_emails} /></CardBody></Card>
+      <Card id="preferences"><CardBody><h2 className="mb-4 text-lg font-bold">Preferences</h2><PreferencesForm soraSave={viewer.preferences.sora_save_history} emails={viewer.preferences.product_emails} soraPersonality={viewer.preferences.sora_use_personality ?? false} /></CardBody></Card>
       <Card>
         <CardBody className="space-y-5">
           <h2 className="text-lg font-bold">Privacy and data</h2>

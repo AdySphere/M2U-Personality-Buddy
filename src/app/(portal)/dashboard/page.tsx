@@ -83,7 +83,13 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
 
         {/* Continue + Suggested */}
         <ActivityCard label="Continue where you left off" activity={progress.continueActivity} worldTitle={worldTitle} empty="Complete an activity and we'll help you pick up where you left off." />
-        <ActivityCard label="Suggested for you" activity={progress.suggested} worldTitle={worldTitle} empty="You've completed everything available. Try a new goal or a SORA conversation." />
+        <ActivityCard label="Suggested for you" activity={progress.suggested} worldTitle={worldTitle} empty={
+            activities.length === 0
+              ? viewer.adminRole
+                ? "No activities are loaded yet. Install the default content from Admin → Settings."
+                : "Activities are being prepared. In the meantime, try Discover yourself, a goal or your journal."
+              : "You've explored everything available on your plan. Try Discover yourself, a new goal or a SORA conversation."
+          } />
 
         {/* Recent reflections */}
         <Card>

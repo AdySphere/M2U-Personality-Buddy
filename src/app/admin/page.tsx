@@ -46,6 +46,25 @@ export default async function AdminOverview() {
           <div key={plan} className="rounded-2xl border border-line bg-white p-4"><dt className="text-xs font-semibold capitalize text-slate-text">{plan}</dt><dd className="mt-1 text-2xl font-extrabold">{n}</dd></div>
         ))}
       </dl>
+      <h2 className="mb-1 mt-8 text-lg font-bold">Discover yourself</h2>
+      <p className="mb-3 text-sm text-slate-text">Is the feature helping people understand themselves without feeling labelled? Ratings are 1–5; 1–2 counts as a harm signal worth investigating.</p>
+      {s.personalitySnapshots === undefined ? (
+        <Notice tone="warning">Run <code>supabase/migrations/20261212100000_discover_yourself.sql</code> in the Supabase SQL editor to enable Discover yourself.</Notice>
+      ) : (
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {([
+            ["Snapshots taken", String(s.personalitySnapshots)],
+            ["\u201cFelt understood, not labelled\u201d average", s.feltUnderstoodAverage == null ? "No ratings yet" : `${s.feltUnderstoodAverage} / 5 (${s.feltUnderstoodRatings} ratings)`],
+            ["Felt limiting or upsetting (rated 1–2)", s.feltUnderstoodRatings ? `${s.feltLimitingCount} (${Math.round(((s.feltLimitingCount ?? 0) / s.feltUnderstoodRatings) * 100)}%)` : "0"],
+            ["Insights rewritten by members", String(s.insightsEditedByUsers ?? 0)],
+          ] as [string, string][]).map(([label, value]) => (
+            <div key={label} className="rounded-2xl border border-line bg-white p-4">
+              <dt className="text-xs font-semibold text-slate-text">{label}</dt>
+              <dd className="mt-1 text-lg font-extrabold text-navy-900">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <Notice className="mt-8" title="Product analytics">
         Detailed product analytics (funnels, retention) live in PostHog when <code>NEXT_PUBLIC_POSTHOG_KEY</code> is set, and only for visitors who opted in.
       </Notice>

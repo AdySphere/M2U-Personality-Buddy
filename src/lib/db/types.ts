@@ -27,6 +27,8 @@ export interface UserPreferences {
   analytics_consent: boolean;
   product_emails: boolean;
   sora_save_history: boolean;
+  /** Opt-in: let SORA see a summary of the user's latest Discover snapshot (spec P8). */
+  sora_use_personality: boolean;
   updated_at: string;
 }
 
@@ -279,6 +281,54 @@ export interface AuditLog extends Timestamps {
   metadata: Json;
 }
 
+export interface StoredTrait {
+  dimension: "openness" | "conscientiousness" | "extraversion" | "agreeableness" | "emotionalStability";
+  score: number;
+  band: "lower" | "lowerMiddle" | "middle" | "upperMiddle" | "higher";
+  confidenceRange: [number, number];
+  userEdited?: boolean;
+  userDescription?: string;
+}
+
+/** A dated Discover snapshot. Private to its owner. created_at is the "taken at" date shown to users. */
+export interface PersonalitySnapshot extends Timestamps {
+  id: string;
+  user_id: string;
+  instrument: "ipip-bfm-50" | "reflection-v1";
+  is_validated: boolean;
+  context: "general" | "study" | "work" | "personal";
+  answers: Record<string, number>;
+  traits: StoredTrait[];
+  /** "This helped me understand myself without feeling labelled" (1–5), spec §8. */
+  feedback_rating: number | null;
+}
+
+export interface PersonalityInsight extends Timestamps {
+  id: string;
+  user_id: string;
+  snapshot_id: string;
+  key: string;
+  area: "confidence" | "communication" | "adaptability";
+  text: string;
+  user_text: string | null;
+  user_edited: boolean;
+  hidden: boolean;
+  source_dimensions: string[];
+  exercise_ids: string[];
+  updated_at: string;
+}
+
+export interface IdentityReflection extends Timestamps {
+  id: string;
+  user_id: string;
+  snapshot_id: string | null;
+  personal_values: string[];
+  interests: string[];
+  strengths: string[];
+  current_transition: string | null;
+  free_text: string | null;
+}
+
 export interface UsageCounter {
   /** `${user_id}:${period}` where period is YYYY-MM (UTC). */
   id: string;
@@ -314,6 +364,9 @@ export interface Tables {
   platform_settings: PlatformSetting;
   audit_logs: AuditLog;
   usage_counters: UsageCounter;
+  personality_snapshots: PersonalitySnapshot;
+  personality_insights: PersonalityInsight;
+  identity_reflections: IdentityReflection;
 }
 
 export type TableName = keyof Tables;
@@ -345,4 +398,7 @@ export const primaryKeys: { [K in TableName]: keyof Tables[K] & string } = {
   platform_settings: "key",
   audit_logs: "id",
   usage_counters: "id",
+  personality_snapshots: "id",
+  personality_insights: "id",
+  identity_reflections: "id",
 };

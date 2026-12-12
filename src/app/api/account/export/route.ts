@@ -6,6 +6,7 @@ import type { TableName } from "@/lib/db/types";
 const TABLES: TableName[] = [
   "journal_entries", "goals", "goal_steps", "activity_completions", "confidence_checkins", "interview_sessions",
   "communication_practice_sessions", "scenario_sessions", "sora_conversations", "sora_messages", "subscription_events",
+  "personality_snapshots", "personality_insights", "identity_reflections",
 ];
 
 /** Data portability: everything we hold for the signed-in user, as JSON. */
