@@ -34,7 +34,10 @@ export function SoraChat({
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [messages, pending]);
+  // Braces matter: scrollIntoView can return a Promise in newer browsers, which React would treat as a cleanup function.
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, pending]);
 
   const send = (value: string) => {
     const content = value.trim();

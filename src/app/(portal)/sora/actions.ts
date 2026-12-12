@@ -53,8 +53,6 @@ export async function sendSoraMessage(raw: z.input<typeof input>): Promise<SendR
       const msgs = await db.list("sora_messages", { eq: { conversation_id: conversationId, user_id: viewer.id }, order: { column: "created_at", ascending: false }, limit: 20 });
       history = msgs.reverse().map((m) => ({ role: m.role, content: m.content }));
     } else {
-      const conv = await db.insert("sora_conversations", { user_id: viewer.id, title: text.slice(0, 60), context });
-      conversationId = conv.id;
       history = [];
     }
   }
@@ -91,6 +89,11 @@ export async function sendSoraMessage(raw: z.input<typeof input>): Promise<SendR
   }
 
   await incrementUsage(db, viewer.id, "sora_messages");
+  // A new conversation is only created once SORA has replied, so failed attempts leave no empty entries.
+  if (save && !conversationId) {
+    const conv = await db.insert("sora_conversations", { user_id: viewer.id, title: text.slice(0, 60), context });
+    conversationId = conv.id;
+  }
   if (save && conversationId) {
     await db.insert("sora_messages", { conversation_id: conversationId, user_id: viewer.id, role: "user", content: text });
     await db.insert("sora_messages", { conversation_id: conversationId, user_id: viewer.id, role: "assistant", content: reply });
