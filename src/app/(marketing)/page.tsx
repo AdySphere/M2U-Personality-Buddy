@@ -180,9 +180,9 @@ export default async function HomePage() {
       <Section labelledBy="founder">
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow !text-maroon-800">Why M2U Personality Buddy exists</p>
-          <h2 id="founder" className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">From Bombay to Indonesia, and the lessons in between.</h2>
+          <h2 id="founder" className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Growing up across countries and cultures, and the lessons in between.</h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-text">
-            Our founder grew up in Bombay and later moved to Indonesia for a parent's work. Adapting to new cultures, languages and ways of
+            Our founder grew up in one country and later moved to another for a parent's work. Adapting to new cultures, languages and ways of
             communicating showed how much confidence and self-expression shape the opportunities people can reach. M2U Personality Buddy is built to help
             bridge that gap.
           </p>

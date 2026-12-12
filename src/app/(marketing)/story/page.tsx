@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Our Story",
-  description: "Why M2U Personality Buddy exists: a founder's experience of growing up in Bombay, moving to Indonesia and learning how communication shapes confidence and opportunity.",
+  description: "Why M2U Personality Buddy exists: a founder's experience of growing up across countries and cultures, and learning how communication shapes confidence and opportunity.",
 };
 
 export default function StoryPage() {
@@ -17,12 +17,12 @@ export default function StoryPage() {
       </PageHero>
       <Section>
         <article className="mx-auto max-w-2xl space-y-12 text-lg leading-relaxed text-slate-text">
-          <Chapter n="01" title="Growing up in Bombay">
-            Our founder grew up in Bombay, a city full of languages, energy and ways of being. It was home: a place where the rhythms of
+          <Chapter n="01" title="Where it started">
+            Our founder grew up in a busy city full of languages, energy and ways of being. It was home: a place where the rhythms of
             conversation felt familiar and finding your place in them came naturally.
           </Chapter>
-          <Chapter n="02" title="Moving to Indonesia">
-            Later, a parent's work took the family to Indonesia. Moving meant adapting to a different culture, new languages, unfamiliar social
+          <Chapter n="02" title="Starting again in a new country">
+            Later, a parent's work took the family to a new country. Moving meant adapting to a different culture, new languages, unfamiliar social
             expectations and new ways of communicating. Things that had once felt natural now needed to be learned again.
           </Chapter>
           <Chapter n="03" title="What that experience revealed">
